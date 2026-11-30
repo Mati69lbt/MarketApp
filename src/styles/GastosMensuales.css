@@ -10,16 +10,20 @@
   width: 100%;
 }
 
-/* Lado a lado, 50%/50%, a partir de donde cada tabla entra completa y cómoda */
-@media (min-width: 1000px) {
+/* Desktop: cada tarjeta ocupa solo lo que necesita su contenido
+   (max-content), lado a lado y centradas. Si no entran juntas, flex-wrap
+   las apila (Matías debajo de Carolina) en vez de achicarlas al 50%. */
+@media (min-width: 601px) {
   .tablas-mes-grid {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: flex-start;
     justify-content: center;
-    gap: 24px;
+    gap: 16px;
   }
   .tablas-mes-grid > .gm-tabla {
-    width: calc(50% - 12px);
+    width: max-content;
+    max-width: 100%;
   }
 }
 
