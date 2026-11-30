@@ -5,15 +5,17 @@
   padding: 12px;
   background: #fff;
 }
+@media (min-width: 601px) {
+  .gm-tabla {
+    width: max-content;
+    max-width: 100%;
+  }
+}
 .gm-tabla__title {
   margin: 0 0 8px 0;
   font-weight: 600;
   text-align: center;
   font-size: 3rem;
-}
-/* Scroll horizontal en mobile */
-.gm-tabla__scroller {
-  overflow-x: auto;
 }
 /* Tabla
    table-layout:auto (no "fixed"): la colisión de nombres con TablaVeto.css
@@ -24,6 +26,11 @@
   width: 100%;
   border-collapse: collapse;
   table-layout: auto;
+}
+@media (min-width: 601px) {
+  .gm-tabla__table {
+    width: max-content; /* la tabla se ajusta a su contenido, nunca recorta columnas */
+  }
 }
 .gm-tabla__thead {
   background: #e0ffff;
@@ -37,7 +44,6 @@
 }
 .gm-tabla__th--right,
 .gm-tabla__td--right {
-  width: 120px; /* antes no tenía ancho fijo */
   text-align: right;
   white-space: nowrap;
 }
@@ -170,9 +176,7 @@
 /* columna Pago */
 .gm-tabla__th--pago,
 .gm-tabla__td--pago {
-  width: 100px;
   text-align: center;
-  overflow: hidden; /* algunos logos son más anchos que la columna fija */
 }
 .td-pago__wrap {
   display: flex;
@@ -180,14 +184,9 @@
   justify-content: center;
   gap: 6px;
   min-width: 0;
-  max-width: 100%;
-  overflow: hidden;
 }
 .td-pago__text {
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 60px;
   font-size: 12px;
 }
 .td-pago__empty {
@@ -263,7 +262,13 @@
   .gm-tabla__td--pago {
     width: 78px;
   }
+  .td-pago__wrap {
+    max-width: 100%;
+    overflow: hidden;
+  }
   .td-pago__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
     max-width: 50px;
   }
   /* Logos más grandes que antes (28-32px alto / 60-70px ancho máx.), pero

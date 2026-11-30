@@ -1,26 +1,21 @@
 /* grid y espacios a los lados */
 .tablas-mes-grid {
   display: flex;
-  flex-direction: column; /* mobile-first: una tabla arriba de la otra */
+  flex-flow: row wrap; /* lado a lado si entran; si no, la segunda baja */
+  justify-content: center;
+  align-items: flex-start;
   gap: 16px;
   padding: 0 16px;
 }
 
 .tablas-mes-grid > .gm-tabla {
-  width: 100%; /* que cada tabla ocupe todo el ancho disponible en mobile */
+  width: max-content; /* cada tabla ocupa el ancho que necesita su contenido */
+  max-width: 100%;
 }
 
-@media (min-width: 992px) {
-  .tablas-mes-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr; /* dos columnas de 50% cada una */
-    gap: 0;
-  }
+@media (max-width: 600px) {
   .tablas-mes-grid > .gm-tabla {
-    width: 65%; /* ocupa el 65% de su columna (32.5% del total) */
-    min-width: 0;
-    max-width: none;
-    margin: 0 auto; /* centra cada tarjeta dentro de su columna */
+    width: 100%; /* en mobile ocupa todo el ancho disponible */
   }
 }
 
