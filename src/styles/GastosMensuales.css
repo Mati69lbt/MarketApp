@@ -1,21 +1,25 @@
 /* grid y espacios a los lados */
 .tablas-mes-grid {
   display: flex;
-  flex-flow: row wrap; /* lado a lado si entran; si no, la segunda baja */
-  justify-content: center;
-  align-items: flex-start;
+  flex-direction: column; /* apiladas por default (pantallas chicas/medianas) */
   gap: 16px;
   padding: 0 16px;
 }
 
 .tablas-mes-grid > .gm-tabla {
-  width: max-content; /* cada tabla ocupa el ancho que necesita su contenido */
-  max-width: 100%;
+  width: 100%;
 }
 
-@media (max-width: 600px) {
+/* Lado a lado, 50%/50%, a partir de donde cada tabla entra completa y cómoda */
+@media (min-width: 1000px) {
+  .tablas-mes-grid {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 24px;
+  }
   .tablas-mes-grid > .gm-tabla {
-    width: 100%; /* en mobile ocupa todo el ancho disponible */
+    width: calc(50% - 12px);
   }
 }
 

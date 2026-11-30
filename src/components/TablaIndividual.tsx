@@ -19,7 +19,6 @@ interface TablaIndividualProps {
   titulo: string;
   rows: FilaGasto[];
   labelTotal?: string;
-  showIndex?: boolean;
   className?: string;
   onEdit?: (row: FilaGasto) => void;
   onDelete?: (row: FilaGasto) => void;
@@ -44,7 +43,6 @@ const TablaIndividual = ({
   titulo,
   rows,
   labelTotal,
-  showIndex = true,
   className = "",
   onEdit,
   onDelete,
@@ -74,7 +72,8 @@ const TablaIndividual = ({
     return () => mq.removeEventListener("change", handler);
   }, []);
 
-  const colsBase = isMobile ? 3 : (showIndex ? 1 : 0) + 4; // [idx] + fecha + desc + pago + monto
+  // columnas visibles (sin N°): fecha + desc + pago + monto; en mobile, fecha se oculta por CSS
+  const colsBase = isMobile ? 3 : 4;
   const colsSinMonto = colsBase - 1;
 
   /** Mobile (<=600px): no hay lápiz/tacho visibles; tocar la fila abre el
@@ -111,9 +110,6 @@ const TablaIndividual = ({
         <table className="gm-tabla__table">
           <thead className="gm-tabla__thead">
             <tr>
-              {showIndex && (
-                <th className="gm-tabla__th gm-tabla__th--idx">N°</th>
-              )}
               <th className="gm-tabla__th gm-tabla__th--fecha">Fecha</th>
               <th className="gm-tabla__th gm-tabla__th--desc">Descripción</th>
               <th className="gm-tabla__th gm-tabla__th--pago">Pago</th>
@@ -134,9 +130,6 @@ const TablaIndividual = ({
                   className="gm-tabla__tr gm-tabla__tr--clickable"
                   onClick={() => handleRowClick(g)}
                 >
-                  <td className="gm-tabla__td gm-tabla__td--idx">
-                    {idx + 1}
-                  </td>
                   <td className="gm-tabla__td gm-tabla__td--fecha">
                     {formatFechaCorta(g.fecha)}
                   </td>
@@ -159,9 +152,7 @@ const TablaIndividual = ({
                       )}
                       <span className="gm-desc__col">
                         <span className="gm-desc__text">
-                          <span className="gm-desc__idx-mobile">
-                            {idx + 1}.{" "}
-                          </span>
+                          <span className="gm-desc__idx">{idx + 1}. </span>
                           {prettyDescripcion(g.descripcion)}
                         </span>
                         <span className="gm-desc__fecha-mobile">
